@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Movie Recommendation System</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-play"></i> NETFLIX <span>RECS</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Netflix Movie Recommendation</h1>
+            <p>Find your next favorite watch.</p>
+        </header>
+
+        <section class="search-section">
+            <label class="search-label" for="movie-input">Select a movie you like:</label>
+            <div class="search-box">
+                <input type="text" id="movie-input" placeholder="Type a movie name..." autocomplete="off">
+                <i class="fa-solid fa-chevron-down dropdown-icon"></i>
+            </div>
+            <div id="autocomplete-list" class="autocomplete-items hidden"></div>
+            <button id="search-btn" class="btn-recommend">
+                <i class="fa-solid fa-magnifying-glass"></i> Get Recommendations
+            </button>
+        </section>
+
+        <div id="loader" class="loader hidden">
+            <div class="spinner"></div>
+        </div>
+
+        <section id="error-message" class="error-message hidden"></section>
+
+        <section id="results-section" class="results-section hidden">
+            <div class="section-title">
+                <div class="red-line"></div>
+                <h2>Top Recommendations</h2>
+            </div>
+            <div id="recommendations-grid" class="grid">
+                <!-- Movie cards will be dynamically injected here -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Developed for Final Year Applied Data Science Project</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
